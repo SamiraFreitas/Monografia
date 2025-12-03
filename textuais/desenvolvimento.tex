@@ -1,0 +1,117 @@
+% ----------------------------------------------------------
+% Desenvolvimento
+% ----------------------------------------------------------
+\chapter{Desenvolvimento}
+\label{cap:desenvolvimento}
+
+O presente estudo caracteriza-se como uma pesquisa de análise de conteúdo voltada à avaliação da qualidade da informação sobre medicamentos à base de semaglutida em vídeos publicados no YouTube. A escolha dessa plataforma justifica-se por seu amplo alcance no Brasil e por representar um dos principais meios de disseminação de informações sobre saúde. A análise desse ecossistema digital possibilita compreender como conteúdos relacionados a medicamentos são apresentados ao público e quais potenciais riscos informacionais podem emergir dessa circulação.
+
+\section{Coleta e definição da amostra}
+
+A coleta de dados foi realizada por meio da API oficial do YouTube\footnote{\url{https://developers.google.com/youtube/v3}}, que disponibiliza metadados estruturados sobre canais, vídeos, comentários e autores. Esse procedimento permitiu construir de forma automatizada uma base inicial ampla, sistemática e reprodutível. O período considerado compreendeu de 2 de fevereiro de 2019 a 1º de janeiro de 2025, resultando em um conjunto bruto de 2.677 vídeos únicos, 1.315 canais distintos, 177.634 autores únicos e 314.586 comentários. Essa base representa o universo total de vídeos potencialmente relevantes identificados por meio de expressões de busca relacionadas à semaglutida e a seus principais nomes comerciais — \textit{Ozempic}, \textit{Wegovy} e \textit{Rybelsus}.
+
+As consultas utilizadas na API abrangeram termos sobre definição dos medicamentos, usos terapêuticos, efeitos adversos, comparações e dúvidas frequentes. O conjunto completo dessas palavras-chave encontra-se apresentado na Tabela~\ref{tab:palavras_chave}.
+
+\begin{table}[H]
+\centering
+\caption{Palavras-chave utilizadas na coleta de dados no YouTube}
+\label{tab:palavras_chave}
+\begin{tabularx}{\textwidth}{lXXX}
+\toprule
+\textbf{Categoria} & \textbf{Ozempic} & \textbf{Wegovy} & \textbf{Rybelsus} \\ 
+\midrule
+Definição & ``O que é Ozempic?'' & ``O que é Wegovy?'' & ``O que é Rybelsus?'' \\ 
+Diabetes & ``Ozempic para tratar diabetes'' & -- & ``Rybelsus para tratar diabetes'' \\ 
+Obesidade & -- & ``Wegovy para obesidade'' & -- \\ 
+Benefícios & ``Ozempic e seus benefícios'' & ``Wegovy e seus benefícios'' & ``Rybelsus e seus benefícios'' \\ 
+Efeitos Colaterais & ``Ozempic efeitos colaterais'' & ``Wegovy efeitos colaterais'' & ``Rybelsus efeitos colaterais'' \\ 
+Comparações & ``Ozempic x Wegovy''; ``Ozempic x Rybelsus''; ``Ozempic ou Wegovy''; ``Ozempic ou Rybelsus'' & 
+``Wegovy x Rybelsus''; ``Wegovy ou Rybelsus'' & -- \\ 
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Filtragens e construção da base intermediária}
+
+Após a coleta bruta, iniciaram-se as filtragens destinadas a assegurar consistência temática, foco no público brasileiro e qualidade textual mínima para as análises posteriores. Inicialmente, foram mantidos apenas vídeos e comentários produzidos em português brasileiro, identificados por meio da API Google Cloud Language. Em seguida, vídeos classificados como \textit{Shorts}, com duração inferior a 60 segundos, foram removidos devido à baixa densidade informacional. Vídeos sem transcrição automática disponível também foram descartados — as demais transcrições foram obtidas por meio da biblioteca \texttt{YouTubeTranscriptApi}, garantindo acesso integral ao conteúdo falado. Após esse processo, empregou-se a API Gemini 2.5 Pro para gerar resumos sintéticos das transcrições, facilitando a etapa de rotulação manual.
+
+O resultado dessas operações encontra-se sintetizado na Tabela~\ref{tab:sumario_dados_inicial}, que descreve a base intermediária.
+
+\begin{table}[H]
+\centering
+\caption{Sumário da base após filtragens e pré-processamento}
+\label{tab:sumario_dados_inicial}
+\begin{tabularx}{0.7\textwidth}{l c}
+\toprule
+\textbf{Métrica} & \textbf{Quantidade (N)} \\ 
+\midrule
+Canais únicos & 590 \\
+Vídeos únicos & 659 \\
+Comentários válidos & 86.881 \\
+Autores distintos & 44.760 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Critérios de seleção da amostra}
+
+Após as filtragens iniciais, foram estabelecidos critérios metodológicos destinados a definir a amostra final de forma transparente, reprodutível e coerente com os objetivos do estudo. Mantiveram-se apenas vídeos em português brasileiro, com duração mínima de 60 segundos, com transcrição disponível e pertencentes a canais considerados relevantes no ecossistema informacional de saúde. Para isso, adotou-se a classificação oficial do \textit{YouTube Creator Awards}, de modo que somente vídeos publicados por canais \textbf{Prata} (≥ 100 mil inscritos) ou \textbf{Ouro} (≥ 1 milhão de inscritos) fossem incluídos. Essa decisão metodológica baseou-se em evidências de que canais de maior alcance exercem influência desproporcional na formação de percepções de saúde e possuem maior probabilidade de moldar o debate público.
+
+A aplicação desses critérios reduziu o conjunto inicial para um corpus final composto por 206 vídeos, considerado representativo, metodologicamente consistente e adequado para as análises qualitativas e quantitativas desenvolvidas neste trabalho.
+
+\section{Seleção por relevância dos canais e alinhamento final das bases}
+
+Com base nos critérios definidos anteriormente, foram selecionados \textbf{133 vídeos provenientes de canais Prata} e \textbf{73 vídeos provenientes de canais Ouro}, totalizando os 206 vídeos analisados. Essa distribuição demonstra que a maior parte dos conteúdos relevantes sobre semaglutida circula em canais com audiência consolidada.
+
+Após essa seleção, procedeu-se ao alinhamento final entre vídeos, comentários, canais e autores, removendo quaisquer elementos não associados aos vídeos da amostra final. Esse procedimento garantiu integridade, coerência e comparabilidade entre todos os elementos do conjunto de dados.
+
+A Tabela~\ref{tab:resumo_bases} sintetiza a evolução do corpus entre suas três etapas principais.
+
+\begin{table}[H]
+\centering
+\caption{Resumo das bases}
+\label{tab:resumo_bases}
+\begin{tabularx}{0.9\textwidth}{lccc}
+\toprule
+\textbf{Métrica} & \textbf{Base Inicial} & \textbf{Base Intermediária} & \textbf{Base Final} \\ 
+\midrule
+Vídeos únicos & 2.677 & 659 & 206 \\
+Canais únicos & 1.315 & 590 & 90 \\
+Comentários & 314.586 & 86.881 & 28.558 \\
+Autores únicos & 177.634 & 44.760 & 20.121 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Instrumento de análise e fundamentação teórica}
+
+Para avaliar o conteúdo dos vídeos, desenvolveu-se um \textbf{instrumento próprio de análise de conteúdo}, fundamentado em princípios de qualidade da informação em saúde, transparência comunicacional e responsabilidade científica. A construção desse instrumento tomou como base referenciais consolidados na literatura, especialmente o \textit{Brief DISCERN}, proposto por \citeonline{Khazaal2009}, além de estudos recentes aplicados ao contexto da obesidade e do uso de semaglutida, como \citeonline{Carvalho2025}.
+
+O instrumento passou por um processo de \textbf{validação de conteúdo}, conduzido com apoio de um especialista da área da saúde, que avaliou a pertinência clínica, a coerência conceitual e a capacidade dos critérios de identificar situações de desinformação. Adicionalmente, realizou-se uma \textbf{validação aparente}, verificando-se clareza, objetividade e aplicabilidade de cada item no contexto de vídeos publicados no YouTube.
+
+O instrumento final foi aplicado aos 206 vídeos selecionados e contém itens binários que permitem identificar tanto elementos associados à \textbf{desinformação} — como omissões de riscos, apelos sensacionalistas ou recomendações sem respaldo profissional — quanto elementos associados à \textbf{informação qualificada}, como menções a fontes confiáveis, explicações técnicas adequadas e descrição de efeitos adversos e contraindicações.
+
+\begin{table}[H]
+\centering
+\caption{Checklist utilizado na avaliação dos vídeos}
+\label{tab:checklist_semaglutida}
+\begin{tabularx}{0.95\textwidth}{lX}
+\toprule
+\textbf{Categoria} & \textbf{Critério avaliado} \\
+\midrule
+\textbf{Critérios de Desinformação} 
+& Omissão de riscos relevantes; linguagem sensacionalista; recomendações diretas sem orientação médica; uso exclusivo de depoimentos pessoais como evidência; presença de propaganda ou promoção comercial. \\[4pt]
+
+\textbf{Critérios de Não Desinformação} 
+& Citação de fontes confiáveis; recomendação explícita de acompanhamento profissional; explicação técnica acessível sobre mecanismo de ação; descrição de efeitos adversos e contraindicações; reconhecimento da variação individual de resultados. \\ 
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Regra de categorização final}
+
+A categorização dos vídeos foi realizada com base nas respostas ao checklist. Vídeos que apresentaram simultaneamente elementos de desinformação e de não desinformação foram classificados como \textit{Informação com ressalvas}. Aqueles que exibiram apenas elementos de desinformação foram classificados como \textit{Desinformação}. Vídeos que apresentaram apenas elementos de informação qualificada foram classificados como \textit{Não desinformação}. Por fim, vídeos nos quais nenhum dos critérios foi identificado foram classificados como \textit{Inconclusivo}.
+
+\section{Avaliação de concordância entre avaliadores}
+
+O grau de consistência entre os dois avaliadores foi medido pelo coeficiente Kappa de Cohen, que quantifica o nível de acordo acima do esperado ao acaso. Seguindo a escala interpretativa de \citeonline{landis1977kappa}, valores entre 0,61 e 0,80 indicam concordância substancial. No presente estudo, obteve-se um valor de Kappa igual a 0,666, demonstrando concordância robusta e assegurando a confiabilidade do processo de categorização.

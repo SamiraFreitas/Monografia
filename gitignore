@@ -1,0 +1,32 @@
+# Arquivos temporários do LaTeX
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.brf
+*.idx
+*.ilg
+*.ind
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.fdb_latexmk
+*.fls
+
+# Pastas de build
+build/
+output/
+_temp/
+_temp*/
+
+# Arquivos extras
+_minted*
+*.nav
+*.snm
+
+# VS Code
+.vscode/

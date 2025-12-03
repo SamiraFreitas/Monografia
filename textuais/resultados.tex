@@ -1,0 +1,368 @@
+% ----------------------------------------------------------
+% Capítulo de Resultados
+% ----------------------------------------------------------
+\chapter{Resultados}
+\label{cap:resultados}
+% ---
+
+Este capítulo apresenta os principais resultados obtidos ao longo do estudo, abrangendo análises temporais, padrões de classificação, métricas de engajamento, modelagem de tópicos e caracterização lexical dos comentários. Os resultados estão organizados da seguinte forma: na Seção~\ref{sec:dist_dados} apresenta-se a distribuição temporal das métricas coletadas no YouTube. A Seção~\ref{sec:distribuicao_classificacoes} descreve a distribuição das classificações e a concordância entre avaliadores. Em seguida, a Seção~\ref{sec:metricas} discute as métricas de engajamento segundo as categorias de classificação dos vídeos. A Seção~\ref{sec:bertopic} apresenta a modelagem de tópicos aplicada aos comentários.
+
+% ------------------------------------------------------------
+\section{Distribuição temporal dos dados}
+\label{sec:dist_dados}
+
+A Figura~\ref{fig:evolucao_metricas} apresenta a evolução temporal das principais métricas associadas aos vídeos da base inicial, incluindo número de canais ativos, vídeos publicados, autores únicos, comentários, curtidas e visualizações por mês.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{img/distribuicao-dados.png}
+    \caption{Evolução temporal das métricas de popularidade e engajamento no YouTube.}
+    \label{fig:evolucao_metricas}
+    \legend{Fonte: Produzido pela autora.}
+\end{figure}
+
+A análise revela padrões importantes de comportamento no YouTube ao longo do período estudado. Observa-se que vídeos e canais apresentaram variação significativa ao longo do tempo, com picos de produção relacionados a momentos específicos de maior interesse público sobre semaglutida, emagrecimento e medicamentos associados. Métricas de autores únicos, comentários e curtidas acompanham esse padrão, refletindo que o engajamento depende fortemente da visibilidade de poucos vídeos de grande repercussão. As visualizações evidenciam forte assimetria, característica típica da dinâmica de \textit{cauda longa} em plataformas digitais.
+
+De forma geral, os resultados indicam que a circulação de informações — e potenciais desinformações — sobre semaglutida no YouTube está concentrada em poucos episódios de alta visibilidade, reforçando a necessidade de compreender como esses vídeos moldam o debate digital.
+
+% ------------------------------------------------------------
+\section{Distribuição das Classificações e concordância entre avaliadores}
+\label{sec:distribuicao_classificacoes}
+
+O processo de rotulação contou com dois avaliadores: um \textbf{avaliador geral} e um \textbf{avaliador especialista}. Em casos de divergência entre as classificações, adotou-se o rótulo do especialista como definição final, assegurando maior rigor técnico e coerência clínica na categorização dos vídeos analisados.
+
+\subsection{Distribuição de vídeos por categoria de inscritos}
+É relevante observar a distribuição dos vídeos segundo a categoria oficial de relevância dos canais (\textit{YouTube Creator Awards}). A Figura~\ref{fig:qtd_video_categoria} apresenta o total de vídeos provenientes de canais \textbf{Prata} (≥100 mil inscritos) e \textbf{Ouro} (≥1 milhão de inscritos), que compõem exclusivamente a base final deste estudo.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{img/qtd-video-categoria.png}
+    \caption{Distribuição de vídeos por categoria de inscritos.}
+    \label{fig:qtd_video_categoria}
+    \legend{Fonte: Produzido pela autora.}
+\end{figure}
+
+Observa-se que a amostra final é composta por \textbf{133 vídeos de canais Prata} e \textbf{73 vídeos de canais Ouro}, totalizando os 206 vídeos utilizados nas análises subsequentes. Essa predominância de canais Prata indica que boa parte das discussões sobre semaglutida ocorre em canais de médio porte, enquanto canais Ouro — apesar de numericamente menores — possuem maior alcance potencial e podem amplificar desinformações ou informações de qualidade em escala mais ampla.
+
+A Figura~\ref{fig:dist_classificacao_final} apresenta a distribuição final das categorias, considerando exclusivamente o rótulo atribuído pelo avaliador especialista sempre que houve divergência entre avaliadores. Nota-se que a categoria \textit{Informação com ressalvas} é a mais prevalente, seguida por \textit{Inconclusivo}, indicando a existência de conteúdos que abordam o tema parcialmente ou de forma superficial.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{img/distribuicao-classificao-final.png}
+    \caption{Distribuição das classificações finais.}
+    \label{fig:dist_classificacao_final}
+    \legend{Fonte: Produzido pela autora.}
+\end{figure}
+
+O coeficiente de concordância entre os avaliadores obtido foi \textbf{Kappa = 0,666}, interpretado segundo \citeonline{landis1977kappa} como indicativo de \textbf{concordância substancial}. Esse resultado reforça a consistência metodológica do processo de rotulação.
+
+% ------------------------------------------------------------
+\section{Métricas de Engajamento}
+\label{sec:metricas}
+
+Esta seção apresenta as métricas agregadas de engajamento obtidas a partir da 
+\textbf{base final consolidada}. As métricas analisadas incluem visualizações, curtidas, comentários e 
+autores únicos.
+
+\subsection{Construção das métricas}
+Com o objetivo de quantificar o alcance e o engajamento gerado pelos vídeos, 
+foram definidas quatro métricas principais, calculadas para cada categoria de 
+classificação.
+
+\subsubsection{Visualizações}
+O total de visualizações de uma categoria $c$ foi obtido pela soma das 
+visualizações de todos os vídeos pertencentes à categoria:
+
+\[
+Views_{c} = \sum_{i \in c} view\_count\_final(i)
+\]
+
+\subsubsection{Curtidas}
+O total de curtidas foi definido por:
+
+\[
+Likes_{c} = \sum_{i \in c} like\_count\_final(i)
+\]
+
+\subsubsection{Comentários}
+O total de comentários foi calculado como:
+
+\[
+Comments_{c} = \sum_{i \in c} comment\_count\_final(i)
+\]
+
+\subsubsection{Autores únicos}
+A métrica de autores únicos considera o número de perfis distintos que comentaram 
+cada vídeo:
+
+\[
+AutoresUnicos(i) = \left| \{ author\_channel\_id \text{ no vídeo } i \} \right|
+\]
+
+e, para cada categoria:
+
+\[
+AutoresUnicos_{c} = \sum_{i \in c} AutoresUnicos(i)
+\]
+
+\subsection{Resultados agregados}
+A Tabela~\ref{tab:metricas_categoria} apresenta o resumo das métricas agregadas 
+por categoria de classificação.
+
+\begin{table}[H]
+\centering
+\caption{Métricas agregadas por categoria de classificação}
+\label{tab:metricas_categoria}
+\begin{tabularx}{0.95\textwidth}{lccccc}
+\toprule
+\textbf{Categoria} &
+\textbf{Qtd. Vídeos} &
+\textbf{Total de Views} &
+\textbf{Total de Likes} &
+\textbf{Total de Comentários} &
+\textbf{Autores Únicos} \\
+\midrule
+Desinformação            & 25  & 4.775.151 & 239.845 & 12.613 & 6.475 \\
+Inconclusivo             & 46  & 2.018.940 & 145.452 & 6.656  & 3.384 \\
+Informação com ressalvas & 102 & 6.159.489 & 275.201 & 14.555 & 8.788 \\
+Não Desinformação        & 34  & 7.604.643 & 210.001 & 11.676 & 4.438 \\
+\bottomrule
+\end{tabularx}
+\legend{Fonte: Produzido pela autora.}
+\end{table}
+
+Observa-se que a categoria \textit{Informação com ressalvas} é numericamente a maior, 
+enquanto a categoria \textit{Não Desinformação}, embora menor em quantidade de vídeos, 
+concentra o maior volume de visualizações totais. A categoria \textit{Desinformação} 
+apresenta o menor número de vídeos, mas, ainda assim, acumula mais de 4,7 milhões de 
+visualizações, demonstrando sua capacidade de propagação.
+
+\subsection{Análise das Funções de Distribuição Cumulativa (CDFs)}
+Para investigar a desigualdade na distribuição das métricas de engajamento, foram 
+construídas Funções de Distribuição Cumulativa (CDFs) para \textit{views}, 
+\textit{likes}, \textit{comments} e autores únicos. A CDF de um conjunto ordenado 
+de valores $x_{(1)} \le x_{(2)} \le \dots \le x_{(N)}$ é definida como:
+
+\[
+CDF(x_{(i)}) = \frac{i}{N}
+\]
+
+A Figura~\ref{fig:cdf_metricas} apresenta as CDFs estimadas.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{img/cdf.png}
+\caption{Funções de distribuição cumulativa das métricas de engajamento.}
+\label{fig:cdf_metricas}
+\legend{Fonte: Produzido pela autora.}
+\end{figure}
+
+A análise conjunta das CDFs revela que a métrica de \textit{visualizações} apresenta a maior assimetria entre todas. Observa-se que a curva cresce lentamente até aproximadamente $10^3$ visualizações, indicando que a maior parte dos vídeos possui alcance reduzido. A partir desse ponto, a inclinação aumenta de forma acentuada, evidenciando a presença de uma cauda longa composta por poucos vídeos que concentram a maior parcela do público. As métricas de \textit{likes} e \textit{comments} exibem comportamento semelhante: valores baixos acumulam rapidamente grande parte da distribuição, enquanto vídeos de grande repercussão são responsáveis por prolongar a cauda da curva. A métrica de \textit{autores únicos} reforça esse padrão, mostrando que apenas uma fração reduzida dos vídeos atrai discussões amplas, enquanto a maioria recebe participação limitada. Em conjunto, esses resultados indicam que o ecossistema informacional analisado é marcado por elevada desigualdade estrutural, na qual poucos vídeos exercem influência desproporcional sobre a circulação de informações — e potenciais desinformações — relacionadas à semaglutida no YouTube.
+
+
+
+
+\subsection{Análises Estatísticas}
+
+A distribuição da taxa de engajamento apresentou forte assimetria, presença de valores
+extremos e ausência de normalidade, características típicas de dados produzidos por
+sistemas sociotécnicos de larga escala como o YouTube. Diante desse cenário,
+optou-se pela utilização de \textbf{testes não paramétricos}, que não dependem de
+suposições de normalidade.
+
+O primeiro procedimento adotado foi o \textbf{teste de Kruskal--Wallis}, a extensão
+não paramétrica do teste de Mann--Whitney para múltiplos grupos \cite{Kruskal1952}.
+Esse teste avalia se ao menos uma das categorias apresenta uma distribuição
+significativamente diferente das demais. O resultado obtido foi:
+
+\[
+H = 8.03 \qquad p = 0.045
+\]
+
+Como $p < 0.05$, há evidências estatísticas suficientes para rejeitar a hipótese nula
+de igualdade entre as distribuições das quatro categorias finais de classificação,
+indicando que a taxa de engajamento difere significativamente entre elas.
+
+Em seguida, aplicou-se o \textbf{teste de Dunn} com correção de Bonferroni, adequado
+para comparações múltiplas pós-hoc em cenários não paramétricos \cite{Dunn1964}.
+Esse teste permite identificar quais pares de categorias apresentam diferenças
+estatisticamente significativas.
+
+Os resultados apontaram diferenças relevantes entre:
+
+\begin{itemize}
+    \item \textbf{Desinformação} e \textbf{Não Desinformação};
+    \item \textbf{Inconclusivo} e \textbf{Informação com ressalvas};
+    \item \textbf{Inconclusivo} e \textbf{Não Desinformação}.
+\end{itemize}
+
+Esses achados indicam que vídeos classificados como \textbf{Não Desinformação}
+apresentam, em média, as maiores taxas proporcionais de engajamento, sugerindo que
+conteúdos mais estruturados, informativos e embasados tendem a gerar interações mais
+consistentes. Por outro lado, vídeos classificados como \textbf{Inconclusivo} exibem as
+menores taxas, possivelmente devido à falta de clareza, conteúdo raso e baixa densidade
+informacional.
+
+\subsection{Visualização das Distribuições}
+
+A Figura~\ref{fig:boxplot_engajamento} apresenta o boxplot das taxas de engajamento por
+categoria, permitindo observar a amplitude, a mediana e a variabilidade interna de cada
+grupo. Nota-se que a categoria \textbf{Não Desinformação} apresenta a maior mediana e a
+menor dispersão relativa, enquanto a categoria \textbf{Inconclusivo} exibe distribuição
+mais ampla, com valores substancialmente reduzidos.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{img/box-plot.png}
+    \caption{Distribuição da taxa proporcional de engajamento por categoria de classificação.}
+    \label{fig:boxplot_engajamento}
+    \legend{Fonte: Produzido pela autora.}
+\end{figure}
+
+Complementarmente, estimou-se a correlação entre métricas absolutas
+(\textit{views}, \textit{likes}, \textit{comments} e autores únicos) e a taxa proporcional de
+engajamento utilizando o coeficiente de Spearman \cite{Spearman1904}. A matriz apresentada
+na Figura~\ref{fig:heatmap_corr} evidencia forte correlação entre métricas absolutas entre si,
+mas correlação reduzida entre essas métricas e a taxa proporcional de engajamento. 
+
+Esse resultado reforça que a taxa proporcional captura aspectos distintos do comportamento
+do público e constitui um indicador mais adequado para comparações entre vídeos com alcances
+diferentes.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{img/mapa.png}
+    \caption{Matriz de correlação entre métricas absolutas e taxa proporcional de engajamento (Spearman).}
+    \label{fig:heatmap_corr}
+    \legend{Fonte: Produzido pela autora.}
+\end{figure}
+
+Por fim, os achados estatísticos sustentam a hipótese de que vídeos mais alinhados com boas
+práticas de comunicação em saúde tendem a apresentar engajamento proporcionalmente superior,
+enquanto conteúdos inconclusivos ou desinformativos mostram desempenho inferior tanto em
+magnitude quanto em consistência.
+
+
+
+
+% ------------------------------------------------------------
+\section{Modelagem de Tópicos dos Comentários}
+\label{sec:bertopic}
+
+A aplicação do modelo BERTopic ao corpus de comentários resultou na identificação de 
+18 tópicos distintos. Essa etapa foi fundamental para condensar o grande volume de 
+interações em grupos temáticos mais coesos. O BERTopic combina técnicas de redução 
+de dimensionalidade (UMAP) e agrupamento (HDBSCAN) com a extração de termos 
+característicos por meio da métrica c-TF-IDF, garantindo que as palavras destacadas 
+sejam representativas de cada tópico \cite{Grootendorst2022a}. A documentação oficial 
+do método detalha como essa abordagem reduz o impacto de termos excessivamente 
+frequentes ou genéricos, evitando distorções na interpretação semântica 
+\cite{Grootendorst2022b}.
+
+A Figura~\ref{fig:topicos_bertopic} apresenta uma síntese visual dos tópicos identificados, 
+incluindo a distribuição das palavras mais relevantes e a estrutura resultante do 
+agrupamento.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{img/topicos.png}
+    \caption{Representação visual dos tópicos identificados pelo BERTopic.}
+    \label{fig:topicos_bertopic}
+    \legend{Fonte: Produzido pela autora.}
+\end{figure}
+
+A Tabela~\ref{tab:topicos_bertopic} apresenta os tópicos identificados, suas 
+palavras-chave predominantes e uma descrição interpretativa do conteúdo de cada grupo.
+
+\begin{table}[H]
+\centering
+\caption{Tópicos identificados pelo modelo BERTopic, suas palavras-chave e representações}
+\label{tab:topicos_bertopic}
+\begin{tabularx}{\textwidth}{c X X}
+\toprule
+\textbf{Tópico} & \textbf{Palavras-chave} & \textbf{Descrição resumida} \\
+\midrule
+
+0  & ozempic, peso, perdi, semana, remédio, emagrecer 
+   & Relatos de experiência pessoal com perda de peso usando Ozempic. \\[4pt]
+
+1  & parabéns, vídeo, explicação, excelente 
+   & Agradecimentos e elogios ao criador, refletindo engajamento social positivo. \\[4pt]
+
+2  & desmame, rebote, vende, ozempic, tempo 
+   & Discussão sobre descontinuação do uso, efeitos rebote e dúvidas sobre compra. \\[4pt]
+
+3  & pressão, alta, menopausa, hipotireoidismo 
+   & Questões clínicas individuais relacionadas a comorbidades. \\[4pt]
+
+4  & colateral, sentiu, efeito, colaterais 
+   & Relatos de efeitos adversos associados ao tratamento. \\[4pt]
+
+5  & diabetes, ozempic, clicks, semana 
+   & Comentários relacionados ao uso do Ozempic para diabetes. \\[4pt]
+
+6  & rosto, musculação, atividades, pele 
+   & Perguntas sobre aparência, flacidez facial e exercícios físicos. \\[4pt]
+
+7  & deus, abençoe, continue, família 
+   & Mensagens religiosas e expressões de gratidão espiritual. \\[4pt]
+
+8  & naturais, produtos, casa, vende 
+   & Indicações de produtos naturais ou soluções caseiras. \\[4pt]
+
+9  & reais, mil, 1000, custa, 200, 00 
+   & Comentários sobre o custo estimado do medicamento. \\[4pt]
+
+10 & senhor, mulher, barriga, quer 
+   & Comentários conversacionais e mensagens pouco informativas. \\[4pt]
+
+11 & jejum, intermitente, carboidratos 
+   & Discussões sobre dietas e jejum intermitente como alternativas. \\[4pt]
+
+12 & experiência, primeiros, compartilhar 
+   & Relatos iniciais e trocas de experiências pessoais. \\[4pt]
+
+13 & gostaria, dúvida, saber 
+   & Perguntas gerais e solicitações de orientação. \\[4pt]
+
+14 & funcionou, mim, contrave, comigo 
+   & Comparações com outros medicamentos para emagrecimento. \\[4pt]
+
+15 & engordou, tomou, novo, emagrecer 
+   & Discussões sobre ganho de peso, retomada do uso e preocupações associadas. \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Distribuição dos Tópicos Identificados}
+
+A análise da distribuição dos tópicos revelou um padrão altamente assimétrico e 
+concentrado. O \textbf{Tópico 0} domina amplamente a discussão, reunindo 
+\textbf{23.276 comentários}, o que corresponde a mais de 75\% de toda a base. Esse 
+tópico reflete majoritariamente relatos pessoais de uso da semaglutida e percepções 
+individuais sobre o tratamento, funcionando como eixo central da conversação pública.
+
+O \textbf{Tópico 1}, com \textbf{1.996 comentários}, corresponde a mensagens de 
+agradecimento, elogios e apoio ao criador do conteúdo, indicando um padrão de 
+engajamento emocional característico de vídeos de saúde.
+
+O \textbf{Tópico 2}, composto por \textbf{1.005 comentários}, destaca preocupações 
+sobre interrupção do uso e efeitos rebote, evidenciando insegurança dos usuários em 
+relação ao uso prolongado do medicamento.
+
+Tópicos menores — como o \textbf{Tópico 3} (335 comentários), associado a condições 
+clínicas individuais, e o \textbf{Tópico 4} (172 comentários), ligado a efeitos 
+colaterais — representam núcleos temáticos relevantes, embora numericamente menores.
+
+Outros tópicos constituem \textit{subcorrentes discursivas}, incluindo mensagens 
+religiosas (Tópico 7), alternativas naturais (Tópico 8), dietas e intervenções 
+alimentares (Tópico 11), experiências iniciais (Tópico 12) e comparações com outros 
+medicamentos (Tópico 14).
+
+Em síntese, a discussão pública sobre semaglutida no YouTube apresenta uma 
+\textbf{macro-narrativa dominante}, centrada em relatos pessoais, convivendo com diversas 
+\textbf{micro-narrativas} relacionadas a efeitos colaterais, práticas alternativas de 
+emagrecimento, preocupações clínicas e expressões emocionais ou religiosas. Essa 
+heterogeneidade discursiva evidencia a complexidade da esfera pública digital em torno 
+do tema.

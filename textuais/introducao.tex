@@ -1,0 +1,134 @@
+% ----------------------------------------------------------
+% Introdução
+% ----------------------------------------------------------
+\chapter{Introdução}
+\label{cap:introducao}
+% ----------------------------------------------------------
+
+
+
+% ----------------------------
+% Este documento é um modelo de monografia para o Curso de \acf{SI}. Este curso é vinculado ao \acf{DECSI} do \acf{ICEA} da \acf{UFOP}. O modelo foi elaborado de acordo com a Resolução n$^\circ$ 012 do \acf{COSI} de 7 de março de 2016 (com atualizações em 20 de março de 2018,  21 de outubro de 2018 e 17 de dezembro de 2019). Contribuições importantes ao modelo foram feitas pelo COSI e pela equipe da Biblioteca de \acf{JM}.
+
+% A primeira versão da classe e do modelo do DECSI foi desenvolvida pelo \textbf{Prof. Glauber Modolo Cabral}\footnote{https://github.com/glaubersp}. Em seguida, atualizações foram realizadas pelo aluno \textbf{Oto Braz}\footnote{https://github.com/otobraz}. As adequações às resoluções foram realizadas a partir das versões desenvolvidas por eles.
+
+% Cursos e colegiados que \textbf{autorizaram} a utilizarem este modelo:
+
+% 	\begin{itemize}
+% 		\item Colegiado de Engenharia de Computação (COEC) -- a partir de Março/2019.
+% 	\end{itemize}
+
+% Para a utilização deste documento em outros cursos \textbf{recomenda-se} a verificação junto ao colegiado em questão acerca do modelo apropriado.
+
+% O modelo é uma versão personalizada da classe \abnTeX\ e utilizada de acordo como a licença associada (\textit{LaTeX Project Public License v1.3c}\footnote{\url{https://www.latex-project.org/lppl/}}). Informações sobre a classe \abnTeX\ podem ser obtidas em \url{http://www.abntex.net.br/} e \url{https://github.com/abntex/abntex2}.
+
+% Para facilitar a organização, os itens foram separados de acordo com a estrutura definida pela norma \citeonline{NBR14724:2011}. Os grupos principais são \textit{pré-textuais}, \textit{textuais} e \textit{pós-textuais}, como apresentado a seguir:
+
+% \begin{verbatim}
+% 		+ decsi-cosi-modelo-monografia.tex
+% 		| + pre-textuais -> dedicatoria, agradecimentos, epígrafe, resumos,
+% 		|										dentre outros.
+% 		| + textuais -> capítulos da monografia.
+% 		| + pos-textuais -> apêndices e anexos.
+% \end{verbatim}
+
+% As demais pastas foram incluídas como apoio aos itens, além de conter arquivos complementares.
+
+% \begin{verbatim}
+% 		| + bib -> arquivo de referência bibliográfica - bibtex.
+% 		| + documentos -> resoluções COSI e normas.
+% 		| + config -> dados e pacotes.
+% 		| + img -> imagens e afins.
+% \end{verbatim}
+
+% Recomenda-se a leitura de referências sobre metodologia científica para a definição correta da estrutura dos capítulos da monografia. Dentre outras, sugere-se a leitura de \citeonline{wazlawick:2009} e \citeonline{SilvaMenezes:2005}.
+
+% Seguem algumas sugestões de estrutura para os capítulos e recomendações sobre a escrita. \textbf{É importante observar que entre as seções deve ter um texto introdutório. Um tópico nunca deverá ficar sem um texto relacionado a ele} (Biblioteca JM). Termos e expressões em outras línguas devem estar em itálico: \textit{Model, View, Controller, Database}, dentre outros. Acerca das \textbf{fontes} em imagens, tabelas, gráficos e demais itens, mesmo que esses itens sejam gerados pelo(a) aluno(a), \textbf{é necessário incluir}: ``Fonte: elaborado pelo autor'' ou ``Fonte: dados da pesquisa'' (Biblioteca JM). Você pode encontrar também diversos exemplos de utilização do modelo que foram elaborados pela Equipe do \abnTeX\ no Anexo \ref{cap_exemplos}. As instruções para compilação do documento são apresentadas na Seção \ref{abntex:compila}.
+
+% ----------------------------
+
+
+
+O ambiente informacional contemporâneo passou por transformações profundas nas
+últimas décadas, impulsionado pela expansão da internet e pela crescente centralidade das
+plataformas digitais. Segundo a \textbf{International Telecommunication Union (ITU)}
+\cite{ITU2023}, Aproximadamente 67\% da população mundial estão online, inserindo
+bilhões de indivíduos em um ecossistema comunicacional caracterizado por circulação
+rápida, descentralizada e pouco mediada de conteúdos. Esse cenário ampliou o acesso ao
+conhecimento, mas também intensificou a exposição a conteúdos imprecisos, incompletos
+ou potencialmente danosos — especialmente em temas sensíveis como saúde pública. A \textbf{Organização Mundial da Saúde (OMS)} denomina esse fenômeno de
+\textit{infodemia}, caracterizado pelo excesso de informações, verdadeiras ou falsas, que
+dificultam a tomada de decisão em saúde \cite{OMS2020Infodemic}.
+
+Em plataformas de mídia social, a combinação entre algoritmos de recomendação, competição pela atenção e mecanismos de viralização tende a amplificar conteúdos emocionalmente apelativos ou sensacionalistas. Evidências empíricas mostram que sistemas de recomendação priorizam materiais capazes de maximizar engajamento — frequentemente associados a emoções intensas, como indignação, medo ou surpresa \cite{Vosoughi2018, Ribeiro2020}. Trabalhos clássicos sobre a economia da atenção destacam que estruturas algorítmicas, otimizadas para retenção e tempo de visualização, acabam favorecendo informações potencialmente distorcidas, polarizadas ou simplificadas \cite{Wu2017, Zuboff2019}. Nesse contexto, estudos demonstram que conteúdos falsos ou sensacionalistas se espalham de forma mais rápida e ampla do que informações factuais, especialmente em ambientes mediados por algoritmos de recomendação \cite{Vosoughi2018}.
+
+Estudos científicos recentes descrevem a emergência dos agonistas de GLP-1 — classe da qual a semaglutida faz parte — como um marco na farmacoterapia da obesidade, principalmente em função de sua eficácia clínica em comparação a tratamentos anteriormente disponíveis \cite{Rubino2023}. De forma paralela, a rápida popularização do uso \textit{off-label} em redes sociais resultou em maior exposição midiática, incremento na demanda e desafios regulatórios associados à automedicação, acesso desigual e risco de desabastecimento.
+
+
+No Brasil, esse cenário gerou impactos significativos. A Agência Nacional de Vigilância Sanitária (ANVISA) passou a adotar medidas adicionais de controle e segurança para a comercialização de análogos de GLP-1, incluindo a obrigatoriedade da \textbf{retenção da receita médica} a partir de abril de 2025, em resposta ao aumento de uso não supervisionado e a relatos de eventos adversos \cite{ANVISA_Retencao2025}. Além disso, veículos jornalísticos e entidades médicas reportaram episódios de \textbf{escassez}, crescimento de falsificações e uso inadequado do medicamento entre indivíduos sem indicação clínica \cite{AMB_Falsificacao2024}.
+
+Esse contexto evidencia uma questão central para a saúde pública contemporânea: a maneira como conteúdos sobre medicamentos circulam em plataformas digitais e influenciam percepções, comportamentos e práticas de consumo. O \textbf{YouTube} desempenha papel estratégico na
+formação da percepção pública sobre medicamentos. Com mais de 140 milhões de
+usuários no Brasil, segundo o \textbf{CETIC.br} \cite{CETIC2023}, o YouTube se consolidou
+como um dos principais meios de busca por informações em saúde. Entretanto, pesquisas
+apontam que vídeos populares frequentemente apresentam baixa qualidade informacional ou
+conteúdos que podem induzir comportamentos de risco \cite{Carvalho2025}. Essa dinâmica
+torna essencial a investigação sistemática sobre a circulação de narrativas relacionadas à
+semaglutida na plataforma.
+
+Apesar da crescente atenção científica sobre o fenômeno da desinformação em saúde,
+observa-se uma lacuna nas análises que integram múltiplas dimensões: \textbf{qualidade
+informacional}, \textbf{engajamento algorítmico}, \textbf{dinâmicas discursivas nos
+comentários} e \textbf{classificação temática de riscos}. Estudos existentes tendem a
+enfatizar apenas a qualidade dos vídeos ou apenas a dinâmica de engajamento, sem
+explorar de forma conjunta como esses elementos estruturam o ecossistema informacional
+sobre a semaglutida no YouTube. Este trabalho busca preencher essa lacuna.
+
+\section{Questão de Pesquisa}
+
+A partir desse cenário, emerge a seguinte questão central:
+
+\begin{quote}
+\textbf{Como as narrativas sobre medicamentos à base de semaglutida são construídas,
+classificadas e disseminadas no YouTube, e de que forma essas categorias se relacionam
+com métricas de engajamento e padrões discursivos observados nos comentários?}
+\end{quote}
+
+Essa questão orienta a investigação sobre a relação entre qualidade informacional,
+dinâmicas algorítmicas e comportamento do público, permitindo identificar potenciais
+riscos associados à desinformação.
+
+\section{Objetivo Geral}
+
+O objetivo central deste estudo consiste em \textbf{caracterizar e avaliar criticamente o
+ecossistema informacional sobre a semaglutida no YouTube}, integrando análise de
+conteúdo, métricas de engajamento e modelagem de tópicos aplicada aos comentários.
+
+\section{Objetivos Específicos}
+
+\begin{itemize}
+    \item Coletar, consolidar e pré-processar vídeos e comentários relacionados à semaglutida no YouTube;
+    \item Avaliar a qualidade informacional dos vídeos com base em critérios clínicos e comunicacionais;
+    \item Classificar os vídeos em categorias mutuamente exclusivas de acordo com critérios de desinformação e não desinformação;
+    \item Analisar as métricas de engajamento associadas a cada categoria;
+    \item Modelar e interpretar tópicos discursivos emergentes nos comentários via BERTopic;
+    \item Investigar relações entre engajamento, categorias de vídeos e padrões discursivos.
+\end{itemize}
+
+\section{Contribuições}
+
+As principais contribuições deste trabalho são:
+
+\begin{itemize}
+    \item \textbf{Desenvolvimento de um instrumento de avaliação da qualidade informacional}, especificamente adaptado ao contexto da semaglutida, fundamentado em referenciais reconhecidos da literatura em saúde e desinformação digital.
+
+    \item \textbf{Caracterização quantitativa e comparativa} dos vídeos sobre semaglutida no YouTube.
+
+    \item \textbf{Aplicação da modelagem de tópicos (BERTopic)} aos comentários dos vídeos, permitindo identificar tendências discursivas, macrotemas e subcorrentes narrativas que estruturam a recepção pública do medicamento.
+
+
+    \item \textbf{Construção de um corpus estruturado e padronizado}, contendo vídeos, metadados, transcrições, resumos, classificações e comentários, que poderá subsidiar estudos futuros em ciência de dados, comunicação em saúde e detecção automática de desinformação.
+\end{itemize}
+
+\section{Organização do trabalho}
+O restante deste documento está estruturado da seguinte forma: o \textbf{Capítulo 2} apresenta os trabalhos relacionados ao estudo e a revisão bibliográfica sobre desinformação em saúde e o uso da semaglutida nas mídias digitais. O \textbf{Capítulo 3} descreve detalhadamente a metodologia utilizada, incluindo os procedimentos de coleta, filtragem, categorização dos vídeos, extração de transcrições, pré-processamento e modelagem de tópicos. O \textbf{Capítulo 4} apresenta os resultados obtidos e as análises realizadas, com ênfase na caracterização da amostra, nas métricas de engajamento, nas distribuições classificatórias e nos tópicos identificados nos comentários. Por fim, o \textbf{Capítulo 5} discute as principais conclusões do estudo, bem como suas limitações e sugestões para trabalhos futuros.
